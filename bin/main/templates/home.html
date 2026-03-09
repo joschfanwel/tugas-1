@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Home</title>
+
+<link rel="stylesheet" th:href="@{/css/tailwind.css}">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="page-shell">
+
+<div th:replace="fragments/layout :: navbar"></div>
+
+<main class="glass-panel content">
+
+<h1 style="font-size:32px;font-weight:700;margin-bottom:8px;">
+Spring MVC Lab
+</h1>
+
+<p style="color:#9ca3af;margin-bottom:24px;">
+Latihan Week 4 - MVC Pattern & Controller Layer
+</p>
+
+<h2 style="font-size:20px;margin-bottom:12px;">
+Jelajahi Produk
+</h2>
+
+<div style="display:flex;gap:16px;flex-wrap:wrap;">
+
+<a th:href="@{/products}" class="btn-primary">
+Semua Produk
+</a>
+
+<a th:href="@{/products/category/Elektronik}" class="btn-primary">
+Elektronik
+</a>
+
+<a th:href="@{/products/category/Buku}" class="btn-primary">
+Buku
+</a>
+
+<a th:href="@{/products/category/Makanan}" class="btn-primary">
+Makanan
+</a>
+
+</div>
+
+</main>
+
+<div th:replace="fragments/layout :: footer"></div>
+
+</div>
+
+</body>
+</html>

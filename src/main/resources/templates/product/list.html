@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title th:text="${title} ?: 'Daftar Produk'">Daftar Produk</title>
+  <link rel="stylesheet" th:href="@{/css/tailwind.css}" />
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<div class="page-shell">
+  <div th:replace="fragments/layout :: navbar"></div>
+
+  <main class="glass-panel content mt-6">
+    <h1 class="text-2xl font-semibold" th:text="${title}">Daftar Produk</h1>
+
+    <form action="/products/search" class="mt-4 flex gap-2">
+      <input name="keyword" placeholder="Cari produk..." class="input-search" />
+      <button type="submit" class="btn-primary">Cari</button>
+    </form>
+
+    <!-- NOTIFIKASI JIKA PRODUK TIDAK DITEMUKAN -->
+    <div th:if="${products.isEmpty()}" class="mt-4 danger">
+      Produk tidak ditemukan.
+    </div>
+
+    <div class="table-wrapper mt-6" th:if="${!products.isEmpty()}">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Stock</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="p : ${products}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.category}"></td>
+            <td th:text="'Rp ' + ${#numbers.formatInteger(p.price,0,'POINT')}"></td>
+            <td th:text="${p.stock}"></td>
+            <td>
+              <a th:href="@{'/products/' + ${p.id}}" class="btn-primary">Detail</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <a href="/" class="btn-primary mt-4 inline-block">Home</a>
+  </main>
+
+  <div th:replace="fragments/layout :: footer"></div>
+</div>
+
+</body>
+</html>
